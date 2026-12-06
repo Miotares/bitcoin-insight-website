@@ -1,0 +1,262 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stuck Bitcoin Transaction? RBF and CPFP Explained</title>
+  <meta name="description" content="A Bitcoin transaction looks stuck when its fee is too low for a busy mempool. Learn how to speed it up with RBF or CPFP, or wait for the mempool to clear.">
+  <meta name="author" content="Merlin Kreuzkam">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-itunes-app" content="app-id=6753660088">
+  <link rel="canonical" href="https://bitcoin-insight.app/guides/stuck-bitcoin-transaction-rbf-cpfp/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bitcoin Insight">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Stuck Bitcoin Transaction? RBF and CPFP Explained">
+  <meta property="og:description" content="A Bitcoin transaction looks stuck when its fee is too low for a busy mempool. Speed it up with RBF or CPFP, or wait for the mempool to clear.">
+  <meta property="og:url" content="https://bitcoin-insight.app/guides/stuck-bitcoin-transaction-rbf-cpfp/">
+  <meta property="og:image" content="https://bitcoin-insight.app/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bitcoin Insight – the native Bitcoin mempool app for iPhone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stuck Bitcoin Transaction? RBF and CPFP Explained">
+  <meta name="twitter:description" content="A Bitcoin transaction looks stuck when its fee is too low for a busy mempool. Speed it up with RBF or CPFP, or wait it out.">
+  <meta name="twitter:image" content="https://bitcoin-insight.app/assets/og-image.png">
+
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/logo.png">
+  <link rel="stylesheet" href="../../assets/css/guide.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://bitcoin-insight.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://bitcoin-insight.app/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Stuck Bitcoin transaction? RBF and CPFP explained", "item": "https://bitcoin-insight.app/guides/stuck-bitcoin-transaction-rbf-cpfp/" }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "Stuck Bitcoin transaction? RBF and CPFP explained",
+        "description": "A Bitcoin transaction looks stuck when its fee is too low for a busy mempool. Learn how to speed it up with RBF or CPFP, or wait for the mempool to clear.",
+        "inLanguage": "en",
+        "datePublished": "2026-06-29",
+        "dateModified": "2026-06-29",
+        "image": "https://bitcoin-insight.app/assets/og-image.png",
+        "mainEntityOfPage": "https://bitcoin-insight.app/guides/stuck-bitcoin-transaction-rbf-cpfp/",
+        "author": { "@type": "Person", "name": "Merlin Kreuzkam", "url": "https://bitcoin-insight.app/about/" },
+        "publisher": { "@type": "Organization", "name": "Bitcoin Insight", "url": "https://bitcoin-insight.app/", "logo": { "@type": "ImageObject", "url": "https://bitcoin-insight.app/assets/logo.png" } }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can a stuck Bitcoin transaction be cancelled?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Not truly. A broadcast Bitcoin transaction cannot be deleted from the network. With Replace-By-Fee the sender can replace it with a new version (for example, sending the funds back to yourself), otherwise you wait and it may eventually drop from mempools so the inputs are spendable again." }
+          },
+          {
+            "@type": "Question",
+            "name": "How long until a stuck transaction disappears?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It varies by node. Many nodes evict transactions from their mempool after roughly two weeks, after which the inputs become spendable again. There is no fixed network-wide rule, so the exact timing depends on the nodes that still hold it." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Bitcoin Insight bump my fee?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No, it is watch-only. Bitcoin Insight shows the live mempool and fee levels so you can decide whether and how much to bump, but the actual RBF or CPFP bump happens in your own spending and signing wallet." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>window.addEventListener('load',function(){var s=document.createElement('script');s.src='https://t.miotares.com/script.js';s.dataset.websiteId='be44bf62-722a-4ac1-918a-7b9c17271d82';document.head.appendChild(s);},{once:true});</script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="bg-glow"></div>
+
+  <div class="nav-bar" id="navBar">
+    <nav>
+      <a href="/" class="logo" aria-label="Bitcoin Insight home">
+        <img src="../../assets/logo.png" alt="Bitcoin Insight app icon" width="34" height="34">
+        Bitcoin Insight
+      </a>
+      <a href="https://apps.apple.com/app/id6753660088" target="_blank" rel="noopener" class="nav-cta" data-umami-event="appstore-click" data-umami-event-location="nav">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        App Store
+      </a>
+    </nav>
+  </div>
+
+  <main class="wrap" id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> › <a href="/guides/">Guides</a> › <span>Stuck Bitcoin transaction (RBF &amp; CPFP)</span>
+    </nav>
+
+    <header class="guide-head">
+      <span class="eyebrow"><span class="dot"></span> Guide</span>
+      <h1>Stuck Bitcoin transaction? <span class="accent-text">RBF</span> and CPFP explained</h1>
+      <p class="guide-meta">Last updated June 2026 · 6 min read</p>
+    </header>
+
+    <article>
+      <p class="lead">A Bitcoin transaction looks stuck when its fee is too low for miners to include it while the mempool is busy. You can speed it up with RBF (Replace-By-Fee) or CPFP (Child-Pays-For-Parent), or simply wait for the mempool to clear and the fee market to cool down.</p>
+
+      <div class="callout">
+        <strong>In a nutshell:</strong> "Stuck" almost always means underpriced, not lost. RBF lets the sender rebroadcast the same payment with a higher fee; CPFP lets you (or the receiver) spend an unconfirmed output in a new high-fee child. Both happen in your own spending wallet, never in Bitcoin Insight, which is watch-only and just helps you read the mempool.
+      </div>
+
+      <div class="toc">
+        <div class="toc-title">On this page</div>
+        <ul>
+          <li><a href="#why">Why transactions get stuck</a></li>
+          <li><a href="#check">How to check if it is really stuck</a></li>
+          <li><a href="#rbf">Option 1 — Replace-By-Fee (RBF)</a></li>
+          <li><a href="#cpfp">Option 2 — Child-Pays-For-Parent (CPFP)</a></li>
+          <li><a href="#wait">If you cannot bump it</a></li>
+          <li><a href="#avoid">How to avoid it next time</a></li>
+          <li><a href="#iphone">Watch the mempool on iPhone</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <h2 id="why">Why transactions get stuck</h2>
+      <p>Bitcoin miners have limited space in each block, so they prioritise the transactions that pay the most per unit of size, measured in satoshis per virtual byte (<a href="/guides/good-bitcoin-fee-sat-vb/">sat/vB</a>). When you broadcast a payment, it lands in the <strong>mempool</strong>, the waiting room of unconfirmed transactions, and competes with everything else waiting to be mined.</p>
+      <p>If the network is quiet, even a low fee confirms quickly. But when demand spikes, fees climb, and a transaction that paid 5 sat/vB can sit untouched for hours or days while higher-paying transactions jump ahead of it. Nothing is broken: your transaction simply isn't competitive at the current fee level. The moment the backlog clears and the going rate drops below what you paid, it confirms on its own.</p>
+
+      <h2 id="check">How to check if it is really stuck</h2>
+      <p>Before doing anything, confirm that the transaction is genuinely underpriced rather than just a few minutes old. Two numbers tell you almost everything:</p>
+      <ul>
+        <li><strong>Your transaction's fee rate</strong> in sat/vB, shown by your wallet or any block explorer.</li>
+        <li><strong>The live mempool's going rate</strong> for the next few blocks, which Bitcoin Insight shows in real time.</li>
+      </ul>
+      <p>If your fee rate is well below the current "low priority" recommendation and the mempool is congested, it really is stuck and you may want to act. If your fee is close to or above the live rate, give it time, it is probably next in line. Learning <a href="/guides/how-to-read-the-bitcoin-mempool/">how to read the mempool</a> makes this judgement much easier.</p>
+
+      <figure class="guide-fig">
+        <picture><source type="image/webp" srcset="../../screenshots/15-chart-fees.webp"><img src="../../screenshots/15-chart-fees.png" alt="Live Bitcoin fee levels in sat/vB shown in Bitcoin Insight for iPhone" width="300" height="591" loading="lazy"></picture>
+        <figcaption>Check live fee levels in Bitcoin Insight before you send.</figcaption>
+      </figure>
+
+      <h2 id="rbf">Option 1 — Replace-By-Fee (RBF)</h2>
+      <p>Replace-By-Fee is the cleanest fix when it is available. The <strong>sender</strong> rebroadcasts the <em>same</em> transaction with a higher fee; the new version replaces the old one in the mempool, and miners pick the higher-paying copy. Because it is the same payment to the same recipient (just with more fee, often taken from the change output), the money still goes where you intended.</p>
+      <p>RBF only works if the original transaction is <strong>replaceable</strong>. That usually means it signalled replaceability under BIP125 when it was created, or that it reaches miners through nodes running a full-RBF policy that will replace any transaction regardless of signalling. If your wallet created the transaction without RBF enabled and the network around you doesn't apply full-RBF, you can't replace it, and you'll need CPFP instead.</p>
+      <p>You perform RBF in your own spending and signing wallet, the one that holds the keys, typically via a "Boost fee", "Increase fee" or "Bump fee" button. Bitcoin Insight is watch-only and cannot do this for you; it simply shows you the live fee levels so you can pick a sensible new rate.</p>
+
+      <h2 id="cpfp">Option 2 — Child-Pays-For-Parent (CPFP)</h2>
+      <p>Child-Pays-For-Parent works even when a transaction is <em>not</em> replaceable. The idea: create a new transaction (the "child") that spends an <strong>unconfirmed output</strong> of the stuck transaction (the "parent"), and give the child a high fee. Because a miner can only confirm the child by first confirming its parent, the two are mined together as a package, and the child's generous fee effectively pulls the cheap parent along with it.</p>
+      <p>CPFP can be done by whoever controls a spendable output of the stuck transaction. If you sent the payment and have a change output, you can bump it; if you are the <strong>receiver</strong> and want the funds sooner, you can spend the incoming (still unconfirmed) output in a new high-fee transaction. As always, this is done in a wallet that holds the keys, not in Bitcoin Insight.</p>
+
+      <div class="g-table-wrap">
+        <table class="g-table">
+          <thead>
+            <tr>
+              <th scope="col">Method</th>
+              <th scope="col">Who does it</th>
+              <th scope="col">Requires</th>
+              <th scope="col">Best when</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>RBF</td>
+              <td>The sender</td>
+              <td>A replaceable (signalling) transaction</td>
+              <td>You control the sending wallet and it supports RBF</td>
+            </tr>
+            <tr>
+              <td>CPFP</td>
+              <td>Sender or receiver</td>
+              <td>An unconfirmed output you can spend</td>
+              <td>The transaction is not replaceable, or the receiver wants it sooner</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="wait">If you cannot bump it</h2>
+      <p>Sometimes neither option is available, the transaction isn't replaceable and there's no unconfirmed output you can spend. In that case, the simplest path is patience. Fee markets are cyclical: weekends and quiet periods often clear backlogs, and once the going rate falls below your fee, the transaction confirms.</p>
+      <p>If it never confirms, it won't haunt you forever. Mempools aren't permanent: many nodes drop low-fee transactions after roughly <strong>two weeks</strong>. There is no fixed network-wide rule, the exact timing depends on the nodes that still hold it, but once it is evicted everywhere, the inputs are no longer locked and the coins become spendable again. You can then create a fresh transaction with an appropriate fee.</p>
+
+      <h2 id="avoid">How to avoid it next time</h2>
+      <p>The single best habit is to <strong>set your fee from the live mempool</strong> rather than trusting a stale default. Before you send:</p>
+      <ul>
+        <li>Check the current low / medium / high <a href="/guides/good-bitcoin-fee-sat-vb/">sat/vB rates</a> for the next few blocks.</li>
+        <li>If you aren't in a hurry, send when the mempool is calmer, fees often dip late at night and on weekends.</li>
+        <li>Enable RBF in your wallet when you create the transaction, so you keep the option to bump later.</li>
+      </ul>
+      <p>A few seconds of checking the mempool usually prevents the whole problem. Underpaying to "save" on fees is the most common reason a transaction gets stuck in the first place.</p>
+
+      <h2 id="iphone">Watch the mempool and fees on iPhone</h2>
+      <p><a href="/">Bitcoin Insight</a> is a free, native iOS app that makes the live mempool easy to read at a glance, so you can decide whether to bump or wait, and pick the right fee before you send next time. It shows real-time fee recommendations, mempool congestion, latest blocks and a built-in block explorer where you can look up your transaction by its ID.</p>
+      <p>To be clear about scope: Bitcoin Insight is <strong>watch-only</strong>. It cannot send, sign, replace or bump transactions, RBF and CPFP always happen in your own spending wallet. What the app does is give you the live mempool and fee data you need to make those decisions confidently.</p>
+
+      <div class="callout">
+        <strong>Want the fundamentals?</strong> Read <a href="/guides/how-to-read-the-bitcoin-mempool/">how to read the Bitcoin mempool</a> and <a href="/guides/good-bitcoin-fee-sat-vb/">what a good sat/vB fee is right now</a> so you never overpay or get stuck again.
+      </div>
+
+      <h2 id="faq">FAQ</h2>
+      <h3>Can a stuck Bitcoin transaction be cancelled?</h3>
+      <p>Not truly. A broadcast Bitcoin transaction cannot be deleted from the network. With Replace-By-Fee the sender can replace it with a new version (for example, sending the funds back to yourself), otherwise you wait and it may eventually drop from mempools so the inputs are spendable again.</p>
+      <h3>How long until a stuck transaction disappears?</h3>
+      <p>It varies by node. Many nodes evict transactions from their mempool after roughly two weeks, after which the inputs become spendable again. There is no fixed network-wide rule, so the exact timing depends on the nodes that still hold it.</p>
+      <h3>Can Bitcoin Insight bump my fee?</h3>
+      <p>No, it is watch-only. Bitcoin Insight shows the live mempool and fee levels so you can decide whether and how much to bump, but the actual RBF or CPFP bump happens in your own spending and signing wallet.</p>
+    </article>
+
+    <div class="cta-card">
+      <h2>Read the mempool before you send.</h2>
+      <p>Live fees, mempool congestion and a block explorer, free, on your iPhone.</p>
+      <a href="https://apps.apple.com/app/id6753660088" target="_blank" rel="noopener" class="btn btn-primary" data-umami-event="appstore-click" data-umami-event-location="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        Download on the App Store
+      </a>
+    </div>
+
+    <nav class="related" aria-label="Related guides">
+      <h2>Keep reading</h2>
+      <ul>
+        <li><a href="/guides/good-bitcoin-fee-sat-vb/">What's a good Bitcoin fee (sat/vB)? <span>Pick the right fee and avoid getting stuck.</span></a></li>
+        <li><a href="/guides/how-to-read-the-bitcoin-mempool/">How to read the Bitcoin mempool <span>What the mempool is and how to use it.</span></a></li>
+        <li><a href="/guides/xpub-ypub-zpub-watch-only-wallet/">xpub vs ypub vs zpub <span>Watch-only wallets explained.</span></a></li>
+        <li><a href="/guides/bitcoin-block-explorer-app-iphone/">Bitcoin block explorer app for iPhone <span>Look up any transaction, block or address.</span></a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="../../assets/logo.png" alt="Bitcoin Insight logo" width="30" height="30">
+        Bitcoin Insight
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/guides/">Guides</a>
+        <a href="https://apps.apple.com/app/id6753660088" target="_blank" rel="noopener" data-umami-event="appstore-click" data-umami-event-location="link">App Store</a>
+        <a href="https://github.com/Miotares/bitcoin-insight" target="_blank" rel="noopener" data-umami-event="github-click" data-umami-event-location="link">GitHub</a>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; <span id="year">2026</span> Bitcoin Insight · Free &amp; open source under the MIT License. Not affiliated with Apple or mempool.space. This website uses cookieless, self-hosted analytics; the app itself has none.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const navBar = document.getElementById('navBar');
+    const onScroll = () => navBar.classList.toggle('scrolled', window.scrollY > 16);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>

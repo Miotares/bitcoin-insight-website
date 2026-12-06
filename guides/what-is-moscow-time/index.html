@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -52,7 +54,7 @@
         "dateModified": "2026-06-29",
         "image": "https://bitcoin-insight.app/assets/og-image.png",
         "mainEntityOfPage": "https://bitcoin-insight.app/guides/what-is-moscow-time/",
-        "author": { "@type": "Organization", "name": "Bitcoin Insight", "url": "https://bitcoin-insight.app/" },
+        "author": { "@type": "Person", "name": "Merlin Kreuzkam", "url": "https://bitcoin-insight.app/about/" },
         "publisher": { "@type": "Organization", "name": "Bitcoin Insight", "url": "https://bitcoin-insight.app/", "logo": { "@type": "ImageObject", "url": "https://bitcoin-insight.app/assets/logo.png" } }
       },
       {
@@ -131,6 +133,11 @@
 
       <h2 id="what">What Moscow time actually means</h2>
       <p>One bitcoin is divisible into 100,000,000 satoshis, "sats" for short. Instead of asking "how many dollars is one bitcoin worth?", Moscow time asks the inverse: <strong>how many sats does one dollar buy?</strong></p>
+
+      <figure class="guide-fig">
+        <picture><source type="image/webp" srcset="../../screenshots/02-network.webp"><img src="../../screenshots/02-network.png" alt="Moscow time (sats per dollar) on the Bitcoin Insight network screen for iPhone" width="300" height="591" loading="lazy"></picture>
+        <figcaption>Moscow time on the Bitcoin Insight network screen.</figcaption>
+      </figure>
       <p>The math is a single division:</p>
       <ul>
         <li><strong>Moscow time</strong> = 100,000,000 ÷ bitcoin price</li>
@@ -158,6 +165,36 @@
         <li>Bitcoin at <strong>$100,000</strong> → 100,000,000 ÷ 100,000 = <strong>1,000 sats per dollar</strong></li>
       </ul>
       <p>As the price climbs from $20,000 to $100,000, Moscow time falls from 5,000 to 1,000. The dollar's claim on Bitcoin shrank by 80%, the dollar got weaker against bitcoin, and you needed five times as many dollars to buy the same stack of sats. The smaller the Moscow time, the more each sat is worth.</p>
+
+      <div class="g-table-wrap">
+        <table class="g-table">
+          <thead>
+            <tr>
+              <th>Bitcoin price (1 unit of fiat)</th>
+              <th>Calculation</th>
+              <th>Moscow time (sats per 1 unit)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>50,000</td>
+              <td>100,000,000 ÷ 50,000</td>
+              <td>2,000 sats</td>
+            </tr>
+            <tr>
+              <td>80,000</td>
+              <td>100,000,000 ÷ 80,000</td>
+              <td>1,250 sats</td>
+            </tr>
+            <tr>
+              <td>100,000</td>
+              <td>100,000,000 ÷ 100,000</td>
+              <td>1,000 sats</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><em>These figures are illustrative examples, not current values. Plug in today's real price to get the live Moscow time.</em></p>
 
       <div class="callout">
         <strong>Tip:</strong> A useful shortcut, divide 100,000 by the price in thousands of dollars to estimate sats per dollar. At $80k that is roughly 100,000 ÷ 80 = 1,250 sats per dollar.
@@ -205,6 +242,7 @@
         <li><a href="/guides/how-to-read-the-bitcoin-mempool/">How to read the Bitcoin mempool <span>What the mempool is and how to use it.</span></a></li>
         <li><a href="/guides/official-mempool-app-iphone/">Official mempool app for iPhone? <span>What iOS users actually get.</span></a></li>
         <li><a href="/guides/good-bitcoin-fee-sat-vb/">What's a good Bitcoin fee (sat/vB)? <span>Pick the cheapest moment to send.</span></a></li>
+        <li><a href="/guides/bitcoin-widgets-iphone/">Bitcoin widgets for iPhone <span>Home and Lock Screen widgets, explained.</span></a></li>
       </ul>
     </nav>
   </main>
@@ -222,7 +260,7 @@
         <a href="https://github.com/Miotares/bitcoin-insight" target="_blank" rel="noopener" data-umami-event="github-click" data-umami-event-location="link">GitHub</a>
       </div>
     </div>
-    <p class="footer-copy">&copy; <span id="year">2026</span> Bitcoin Insight · Free &amp; open source under the MIT License. Not affiliated with Apple or mempool.space.</p>
+    <p class="footer-copy">&copy; <span id="year">2026</span> Bitcoin Insight · Free &amp; open source under the MIT License. Not affiliated with Apple or mempool.space. This website uses cookieless, self-hosted analytics; the app itself has none.</p>
   </footer>
 
   <script>

@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -52,7 +54,7 @@
         "dateModified": "2026-06-29",
         "image": "https://bitcoin-insight.app/assets/og-image.png",
         "mainEntityOfPage": "https://bitcoin-insight.app/guides/xpub-ypub-zpub-watch-only-wallet/",
-        "author": { "@type": "Organization", "name": "Bitcoin Insight", "url": "https://bitcoin-insight.app/" },
+        "author": { "@type": "Person", "name": "Merlin Kreuzkam", "url": "https://bitcoin-insight.app/about/" },
         "publisher": { "@type": "Organization", "name": "Bitcoin Insight", "url": "https://bitcoin-insight.app/", "logo": { "@type": "ImageObject", "url": "https://bitcoin-insight.app/assets/logo.png" } }
       },
       {
@@ -133,6 +135,11 @@
       <p>Modern Bitcoin wallets are <strong>hierarchical deterministic (HD)</strong>. From a single seed phrase, the wallet derives an effectively unlimited tree of keys and addresses. Every branch of that tree has two halves: a private key, which can sign and spend, and a matching public key, which can only receive and be observed.</p>
       <p>An <strong>extended public key</strong>, the thing that starts with xpub, ypub or zpub, is the public half of one account branch. Hand it to a piece of software and that software can mathematically derive <em>every</em> receive and change address in the account, watch them on the blockchain, and add up your balance. What it cannot do is produce a single signature, because the private side of the tree never travels with the public key.</p>
 
+      <figure class="guide-fig">
+        <picture><source type="image/webp" srcset="../../screenshots/21-wallet.webp"><img src="../../screenshots/21-wallet.png" alt="Watch-only wallet overview in Bitcoin Insight tracking an xpub balance on iPhone" width="300" height="591" loading="lazy"></picture>
+        <figcaption>A watch-only wallet tracking an xpub in Bitcoin Insight.</figcaption>
+      </figure>
+
       <h2 id="prefixes">xpub vs ypub vs zpub</h2>
       <p>Here's the part that confuses people: xpub, ypub and zpub are not three different technologies. They encode the same kind of key. The leading letter is a <strong>version prefix</strong> (defined by SLIP-0132) that tells the wallet which address format to derive, so the addresses it shows match the ones your hardware actually generates.</p>
       <ul>
@@ -140,7 +147,39 @@
         <li><strong>ypub, nested SegWit, P2SH-P2WPKH (BIP49).</strong> SegWit wrapped inside a legacy-style script. Path <code>m/49'/0'/0'</code>, with addresses that start with <strong>3</strong>. A middle ground that older services accept while still cutting fees.</li>
         <li><strong>zpub, native SegWit, P2WPKH (BIP84).</strong> The modern default. Path <code>m/84'/0'/0'</code>, with bech32 addresses that start with <strong>bc1q</strong>. The cheapest to transact with and the most widely recommended today.</li>
       </ul>
-      <p>The practical rule: export whichever prefix matches the address type you use. If your wallet hands you bc1 addresses, give a watch-only app the <strong>zpub</strong>. Feed it the wrong prefix and the derived addresses simply won't line up with your real ones, so the balance reads as zero.</p>
+      <div class="g-table-wrap">
+        <table class="g-table">
+          <thead>
+            <tr>
+              <th>Prefix</th>
+              <th>Address type</th>
+              <th>Example address prefix</th>
+              <th>Typical derivation path</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>xpub</td>
+              <td>Legacy / mixed (BIP44)</td>
+              <td>Addresses starting <strong>1</strong></td>
+              <td><code>m/44'/0'/0'</code></td>
+            </tr>
+            <tr>
+              <td>ypub</td>
+              <td>Nested SegWit (BIP49)</td>
+              <td>Addresses starting <strong>3</strong></td>
+              <td><code>m/49'/0'/0'</code></td>
+            </tr>
+            <tr>
+              <td>zpub</td>
+              <td>Native SegWit / bech32 (BIP84)</td>
+              <td>Addresses starting <strong>bc1q</strong></td>
+              <td><code>m/84'/0'/0'</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>These are the common defaults; some wallets export different paths, so always trust the prefix your own wallet hands you. The practical rule: export whichever prefix matches the address type you use. If your wallet hands you bc1 addresses, give a watch-only app the <strong>zpub</strong>. Feed it the wrong prefix and the derived addresses simply won't line up with your real ones, so the balance reads as zero.</p>
 
       <h2 id="watch-only">What a watch-only wallet is, and why it's safe</h2>
       <p>A <strong>watch-only wallet</strong> imports a public key (an xpub/ypub/zpub) or even a single address, and nothing else. It is, in the most literal sense, read-only. You get the full picture, balance, incoming and outgoing transactions, confirmation status, with none of the spending power.</p>
@@ -193,6 +232,7 @@
         <li><a href="/guides/official-mempool-app-iphone/">Official mempool app for iPhone <span>The native option for iOS.</span></a></li>
         <li><a href="/guides/how-to-read-the-bitcoin-mempool/">How to read the Bitcoin mempool <span>What the mempool is and how to use it.</span></a></li>
         <li><a href="/guides/what-is-moscow-time/">What is Moscow time? <span>The sats-per-dollar clock explained.</span></a></li>
+        <li><a href="/guides/bitcoin-block-explorer-app-iphone/">Bitcoin block explorer app for iPhone <span>Look up any transaction, block or address.</span></a></li>
       </ul>
     </nav>
   </main>
@@ -210,7 +250,7 @@
         <a href="https://github.com/Miotares/bitcoin-insight" target="_blank" rel="noopener" data-umami-event="github-click" data-umami-event-location="link">GitHub</a>
       </div>
     </div>
-    <p class="footer-copy">&copy; <span id="year">2026</span> Bitcoin Insight · Free &amp; open source under the MIT License. Not affiliated with Apple or mempool.space.</p>
+    <p class="footer-copy">&copy; <span id="year">2026</span> Bitcoin Insight · Free &amp; open source under the MIT License. Not affiliated with Apple or mempool.space. This website uses cookieless, self-hosted analytics; the app itself has none.</p>
   </footer>
 
   <script>

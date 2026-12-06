@@ -1,0 +1,314 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bitcoin Glossary: Mempool, sat/vB, Hashrate, xpub &amp; More</title>
+  <meta name="description" content="A plain-English Bitcoin glossary: mempool, sat/vB, hashrate, xpub, RBF, UTXO, halving and more network terms, each explained in one clear sentence.">
+  <meta name="author" content="Merlin Kreuzkam">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-itunes-app" content="app-id=6753660088">
+  <link rel="canonical" href="https://bitcoin-insight.app/guides/bitcoin-glossary/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bitcoin Insight">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Bitcoin Glossary: Mempool, sat/vB, Hashrate, xpub &amp; More">
+  <meta property="og:description" content="A plain-English glossary of the Bitcoin network terms you meet when watching the mempool, fees and your wallet.">
+  <meta property="og:url" content="https://bitcoin-insight.app/guides/bitcoin-glossary/">
+  <meta property="og:image" content="https://bitcoin-insight.app/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bitcoin Insight – the native Bitcoin mempool app for iPhone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bitcoin Glossary: Mempool, sat/vB, Hashrate, xpub &amp; More">
+  <meta name="twitter:description" content="A plain-English glossary of the Bitcoin network terms you meet when watching the mempool, fees and your wallet.">
+  <meta name="twitter:image" content="https://bitcoin-insight.app/assets/og-image.png">
+
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/logo.png">
+  <link rel="stylesheet" href="../../assets/css/guide.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://bitcoin-insight.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://bitcoin-insight.app/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Glossary", "item": "https://bitcoin-insight.app/guides/bitcoin-glossary/" }
+        ]
+      },
+      {
+        "@type": "DefinedTermSet",
+        "name": "Bitcoin Glossary",
+        "url": "https://bitcoin-insight.app/guides/bitcoin-glossary/",
+        "hasDefinedTerm": [
+          { "@type": "DefinedTerm", "name": "Mempool", "description": "The waiting room of unconfirmed transactions that every node holds before they are mined into a block." },
+          { "@type": "DefinedTerm", "name": "Block", "description": "A bundle of confirmed transactions added to the blockchain roughly every ten minutes." },
+          { "@type": "DefinedTerm", "name": "Block height", "description": "The sequential number of a block, i.e. how many blocks have been mined since the very first one." },
+          { "@type": "DefinedTerm", "name": "Transaction (TXID)", "description": "A transfer of bitcoin, identified by a unique 64-character transaction ID called the TXID." },
+          { "@type": "DefinedTerm", "name": "Confirmation", "description": "Each new block mined on top of the one that includes your transaction; more confirmations means more certainty." },
+          { "@type": "DefinedTerm", "name": "Satoshi", "description": "The smallest unit of bitcoin: one hundred-millionth of a BTC (0.00000001 BTC)." },
+          { "@type": "DefinedTerm", "name": "sat/vB", "description": "Satoshis per virtual byte, the unit used to measure and price a transaction's fee rate." },
+          { "@type": "DefinedTerm", "name": "Fee rate", "description": "How much you pay per unit of transaction size, in sat/vB; a higher rate usually confirms sooner." },
+          { "@type": "DefinedTerm", "name": "Hashrate", "description": "The total computing power miners are spending to secure the network and find new blocks." },
+          { "@type": "DefinedTerm", "name": "Difficulty", "description": "A self-adjusting target that keeps blocks roughly ten minutes apart as hashrate rises or falls." },
+          { "@type": "DefinedTerm", "name": "Halving", "description": "The roughly four-yearly event that cuts the new-bitcoin block reward in half." },
+          { "@type": "DefinedTerm", "name": "Block reward", "description": "The newly issued bitcoin, plus transaction fees, that a miner earns for adding a valid block." },
+          { "@type": "DefinedTerm", "name": "Moscow time", "description": "A playful way to read the BTC price as how many satoshis equal one US dollar." },
+          { "@type": "DefinedTerm", "name": "xpub / ypub / zpub", "description": "Extended public keys that let an app watch every address in a wallet without ever exposing a private key." },
+          { "@type": "DefinedTerm", "name": "Watch-only wallet", "description": "A wallet that tracks balances and history from a public key but cannot spend, sign or move funds." },
+          { "@type": "DefinedTerm", "name": "Address", "description": "A short string you share to receive bitcoin, derived from a public key." },
+          { "@type": "DefinedTerm", "name": "UTXO", "description": "An unspent transaction output, a discrete piece of bitcoin available to be spent." },
+          { "@type": "DefinedTerm", "name": "RBF", "description": "Replace-by-fee: rebroadcasting a stuck, unconfirmed transaction with a higher fee to speed it up." },
+          { "@type": "DefinedTerm", "name": "CPFP", "description": "Child-pays-for-parent: spending a stuck transaction's output with a high fee to pull the parent through." },
+          { "@type": "DefinedTerm", "name": "Lightning Network", "description": "A second layer built on top of Bitcoin for fast, low-cost, off-chain payments." },
+          { "@type": "DefinedTerm", "name": "Node", "description": "A computer running Bitcoin software that independently validates and relays transactions and blocks." },
+          { "@type": "DefinedTerm", "name": "Mining pool", "description": "A group of miners that combine hashrate to find blocks more steadily and share the reward." },
+          { "@type": "DefinedTerm", "name": "Block explorer", "description": "A tool for searching and viewing any transaction, block or address on the blockchain." }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "Bitcoin glossary",
+        "description": "Plain-English definitions of the Bitcoin network terms you meet when watching the mempool, fees and your wallet.",
+        "inLanguage": "en",
+        "datePublished": "2026-06-29",
+        "dateModified": "2026-06-29",
+        "image": "https://bitcoin-insight.app/assets/og-image.png",
+        "mainEntityOfPage": "https://bitcoin-insight.app/guides/bitcoin-glossary/",
+        "author": { "@type": "Person", "name": "Merlin Kreuzkam", "url": "https://bitcoin-insight.app/about/" },
+        "publisher": { "@type": "Organization", "name": "Bitcoin Insight", "url": "https://bitcoin-insight.app/", "logo": { "@type": "ImageObject", "url": "https://bitcoin-insight.app/assets/logo.png" } }
+      }
+    ]
+  }
+  </script>
+  <script>window.addEventListener('load',function(){var s=document.createElement('script');s.src='https://t.miotares.com/script.js';s.dataset.websiteId='be44bf62-722a-4ac1-918a-7b9c17271d82';document.head.appendChild(s);},{once:true});</script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="bg-glow"></div>
+
+  <div class="nav-bar" id="navBar">
+    <nav>
+      <a href="/" class="logo" aria-label="Bitcoin Insight home">
+        <img src="../../assets/logo.png" alt="Bitcoin Insight app icon" width="34" height="34">
+        Bitcoin Insight
+      </a>
+      <a href="https://apps.apple.com/app/id6753660088" target="_blank" rel="noopener" class="nav-cta" data-umami-event="appstore-click" data-umami-event-location="nav">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        App Store
+      </a>
+    </nav>
+  </div>
+
+  <main class="wrap" id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> › <a href="/guides/">Guides</a> › <span>Glossary</span>
+    </nav>
+
+    <header class="guide-head">
+      <span class="eyebrow"><span class="dot"></span> Guide</span>
+      <h1>Bitcoin <span class="accent-text">glossary</span></h1>
+      <p class="guide-meta">Updated June 2026 · 6 min read</p>
+    </header>
+
+    <article>
+      <p class="lead">A plain-English glossary of the Bitcoin network terms you will meet when watching the mempool, fees and your wallet, each one explained in a single clear sentence, with links to deeper guides where they exist.</p>
+
+      <div class="callout">
+        <strong>In a nutshell:</strong> if you have opened a block explorer or a mempool app and hit words like <em>sat/vB</em>, <em>hashrate</em>, <em>xpub</em> or <em>RBF</em>, this page defines them quickly so you can get back to reading the chain.
+      </div>
+
+      <div class="toc">
+        <div class="toc-title">On this page</div>
+        <ul>
+          <li><a href="#how">How to use this glossary</a></li>
+          <li><a href="#terms">The glossary (A to Z by topic)</a></li>
+          <li><a href="#blocks">Mempool &amp; blocks, in context</a></li>
+          <li><a href="#fees">Fees &amp; mining, in context</a></li>
+          <li><a href="#wallets">Wallets &amp; keys, in context</a></li>
+        </ul>
+      </div>
+
+      <h2 id="how">How to use this glossary</h2>
+      <p>Bitcoin has a vocabulary of its own, and most of it shows up the moment you open a live dashboard or a block explorer. You do not need a computer-science background to follow along, you just need a handful of words pinned down. The table below collects the terms you are most likely to meet while watching the network in real time, from the <a href="/guides/how-to-read-the-bitcoin-mempool/">mempool</a> and fee rates to extended public keys.</p>
+      <p>Each definition is deliberately short, one sentence, written for a normal human rather than a protocol developer. Where we have a full walkthrough, the term links straight to it, so you can drop in for a quick reminder or dig in deeper. Everything here describes <strong>Bitcoin the network</strong>, not any single app; <a href="/">Bitcoin Insight</a> is simply a free, watch-only iPhone app that lets you see these numbers live.</p>
+
+      <h2 id="terms">The glossary</h2>
+      <p>Skim it top to bottom, or use your browser's find (⌘F / Ctrl+F) to jump to a word.</p>
+
+      <div class="g-table-wrap">
+        <table class="g-table">
+          <thead>
+            <tr>
+              <th scope="col">Term</th>
+              <th scope="col">Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="/guides/how-to-read-the-bitcoin-mempool/">Mempool</a></td>
+              <td>The waiting room of unconfirmed transactions that every node holds before they are mined into a block.</td>
+            </tr>
+            <tr>
+              <td>Block</td>
+              <td>A bundle of confirmed transactions added to the blockchain roughly every ten minutes.</td>
+            </tr>
+            <tr>
+              <td>Block height</td>
+              <td>The sequential number of a block, i.e. how many blocks have been mined since the very first one.</td>
+            </tr>
+            <tr>
+              <td>Transaction (TXID)</td>
+              <td>A transfer of bitcoin, identified by a unique 64-character transaction ID called the TXID.</td>
+            </tr>
+            <tr>
+              <td>Confirmation</td>
+              <td>Each new block mined on top of the one that includes your transaction; more confirmations means more certainty.</td>
+            </tr>
+            <tr>
+              <td>Satoshi</td>
+              <td>The smallest unit of bitcoin: one hundred-millionth of a BTC (0.00000001 BTC).</td>
+            </tr>
+            <tr>
+              <td><a href="/guides/good-bitcoin-fee-sat-vb/">sat/vB</a></td>
+              <td>Satoshis per virtual byte, the unit used to measure and price a transaction's fee rate.</td>
+            </tr>
+            <tr>
+              <td>Fee rate</td>
+              <td>How much you pay per unit of transaction size, in sat/vB; a higher rate usually confirms sooner.</td>
+            </tr>
+            <tr>
+              <td><a href="/guides/bitcoin-hashrate-explained/">Hashrate</a></td>
+              <td>The total computing power miners are spending to secure the network and find new blocks.</td>
+            </tr>
+            <tr>
+              <td>Difficulty</td>
+              <td>A self-adjusting target that keeps blocks roughly ten minutes apart as hashrate rises or falls.</td>
+            </tr>
+            <tr>
+              <td><a href="/guides/when-is-the-next-bitcoin-halving/">Halving</a></td>
+              <td>The roughly four-yearly event that cuts the new-bitcoin block reward in half.</td>
+            </tr>
+            <tr>
+              <td>Block reward</td>
+              <td>The newly issued bitcoin, plus transaction fees, that a miner earns for adding a valid block.</td>
+            </tr>
+            <tr>
+              <td><a href="/guides/what-is-moscow-time/">Moscow time</a></td>
+              <td>A playful way to read the BTC price as how many satoshis equal one US dollar.</td>
+            </tr>
+            <tr>
+              <td><a href="/guides/xpub-ypub-zpub-watch-only-wallet/">xpub / ypub / zpub</a></td>
+              <td>Extended public keys that let an app watch every address in a wallet without ever exposing a private key.</td>
+            </tr>
+            <tr>
+              <td>Watch-only wallet</td>
+              <td>A wallet that tracks balances and history from a public key but cannot spend, sign or move funds.</td>
+            </tr>
+            <tr>
+              <td>Address</td>
+              <td>A short string you share to receive bitcoin, derived from a public key.</td>
+            </tr>
+            <tr>
+              <td>UTXO</td>
+              <td>An unspent transaction output, a discrete piece of bitcoin available to be spent.</td>
+            </tr>
+            <tr>
+              <td><a href="/guides/stuck-bitcoin-transaction-rbf-cpfp/">RBF</a></td>
+              <td>Replace-by-fee: rebroadcasting a stuck, unconfirmed transaction with a higher fee to speed it up.</td>
+            </tr>
+            <tr>
+              <td><a href="/guides/stuck-bitcoin-transaction-rbf-cpfp/">CPFP</a></td>
+              <td>Child-pays-for-parent: spending a stuck transaction's output with a high fee to pull the parent through.</td>
+            </tr>
+            <tr>
+              <td>Lightning Network</td>
+              <td>A second layer built on top of Bitcoin for fast, low-cost, off-chain payments.</td>
+            </tr>
+            <tr>
+              <td>Node</td>
+              <td>A computer running Bitcoin software that independently validates and relays transactions and blocks.</td>
+            </tr>
+            <tr>
+              <td>Mining pool</td>
+              <td>A group of miners that combine hashrate to find blocks more steadily and share the reward.</td>
+            </tr>
+            <tr>
+              <td>Block explorer</td>
+              <td>A tool for searching and viewing any transaction, block or address on the blockchain.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="blocks">Mempool &amp; blocks, in context</h2>
+      <p>These terms describe how a payment travels through Bitcoin. When you broadcast a <strong>transaction</strong>, it does not go straight into the chain, it lands in the <strong>mempool</strong>, the network's shared backlog of unconfirmed transactions. Miners pick transactions out of that backlog, usually the ones offering the most attractive <strong>fee rate</strong>, and pack them into the next <strong>block</strong>.</p>
+      <p>Once your transaction is in a block, it has one <strong>confirmation</strong>. Every block mined after that adds another, and each one makes the payment harder to ever reverse. The <strong>block height</strong> is just the running count of blocks, so a transaction's confirmations equal the current height minus the height of the block it landed in. You can follow all of this live in a <strong>block explorer</strong> by pasting in a <strong>TXID</strong>, block or <a href="/guides/how-to-read-the-bitcoin-mempool/">reading the mempool</a> directly.</p>
+
+      <h2 id="fees">Fees &amp; mining, in context</h2>
+      <p>Fees and mining are two sides of the same coin. You express what you are willing to pay as a <strong>fee rate</strong> in <a href="/guides/good-bitcoin-fee-sat-vb/"><strong>sat/vB</strong></a>, satoshis per virtual byte, because what you pay for is the <em>size</em> of your transaction, not the amount you send. When the mempool is busy, the going rate climbs; when it empties out, it falls, which is why timing matters.</p>
+      <p>On the supply side, miners spend electricity to compute hashes, and the network's total effort is its <a href="/guides/bitcoin-hashrate-explained/"><strong>hashrate</strong></a>. To keep blocks arriving about every ten minutes regardless of how much hashrate joins or leaves, the protocol periodically retargets the <strong>difficulty</strong>. Miners earn the <strong>block reward</strong>, newly issued bitcoin plus the fees in that block, and roughly every four years the <a href="/guides/when-is-the-next-bitcoin-halving/"><strong>halving</strong></a> cuts the issued portion in half. Most miners pool their hashrate in a <strong>mining pool</strong> so the income arrives steadily rather than in rare jackpots. If a payment is stuck because its fee was too low, <a href="/guides/stuck-bitcoin-transaction-rbf-cpfp/"><strong>RBF</strong> and <strong>CPFP</strong></a> are the two standard ways to nudge it through.</p>
+
+      <h2 id="wallets">Wallets &amp; keys, in context</h2>
+      <p>A Bitcoin <strong>address</strong> is what you hand out to receive funds; behind the scenes your balance is really a set of <strong>UTXOs</strong>, the unspent outputs left over from earlier transactions. A modern wallet does not reuse one address forever, it derives a fresh one for each payment from a single <a href="/guides/xpub-ypub-zpub-watch-only-wallet/">extended public key, the <strong>xpub</strong>, <strong>ypub</strong> or <strong>zpub</strong></a>.</p>
+      <p>That extended public key is the foundation of a <strong>watch-only wallet</strong>: paste it into an app and it can show every address, balance and transaction in the wallet without ever touching a private key, so it can watch but never spend or sign. <a href="/">Bitcoin Insight</a> is watch-only by design, it accepts xpub/ypub/zpub and rejects private keys outright, and it protects the view behind Face ID. For day-to-day spending and the <strong>Lightning Network</strong>, you would use a separate signing wallet; a watch-only app is for keeping an eye on things, safely.</p>
+
+      <div class="callout">
+        <strong>See these numbers live:</strong> read <a href="/guides/how-to-read-the-bitcoin-mempool/">how to read the Bitcoin mempool</a> and <a href="/guides/good-bitcoin-fee-sat-vb/">what a good sat/vB fee is right now</a>, then watch them update in real time.
+      </div>
+    </article>
+
+    <div class="cta-card">
+      <h2>See the whole glossary, live.</h2>
+      <p>Mempool, fees, hashrate, halving countdown and watch-only wallets, free, on your iPhone.</p>
+      <a href="https://apps.apple.com/app/id6753660088" target="_blank" rel="noopener" class="btn btn-primary" data-umami-event="appstore-click" data-umami-event-location="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        Download on the App Store
+      </a>
+    </div>
+
+    <nav class="related" aria-label="Related guides">
+      <h2>Keep reading</h2>
+      <ul>
+        <li><a href="/guides/how-to-read-the-bitcoin-mempool/">How to read the Bitcoin mempool <span>What the mempool is and how to use it.</span></a></li>
+        <li><a href="/guides/good-bitcoin-fee-sat-vb/">What's a good Bitcoin fee (sat/vB)? <span>Pick the cheapest moment to send.</span></a></li>
+        <li><a href="/guides/xpub-ypub-zpub-watch-only-wallet/">xpub vs ypub vs zpub <span>Watch-only wallets explained.</span></a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="../../assets/logo.png" alt="Bitcoin Insight logo" width="30" height="30">
+        Bitcoin Insight
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/guides/">Guides</a>
+        <a href="https://apps.apple.com/app/id6753660088" target="_blank" rel="noopener" data-umami-event="appstore-click" data-umami-event-location="link">App Store</a>
+        <a href="https://github.com/Miotares/bitcoin-insight" target="_blank" rel="noopener" data-umami-event="github-click" data-umami-event-location="link">GitHub</a>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; <span id="year">2026</span> Bitcoin Insight · Free &amp; open source under the MIT License. Not affiliated with Apple or mempool.space. This website uses cookieless, self-hosted analytics; the app itself has none.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const navBar = document.getElementById('navBar');
+    const onScroll = () => navBar.classList.toggle('scrolled', window.scrollY > 16);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>

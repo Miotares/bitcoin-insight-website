@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -52,7 +54,7 @@
         "dateModified": "2026-06-29",
         "image": "https://bitcoin-insight.app/assets/og-image.png",
         "mainEntityOfPage": "https://bitcoin-insight.app/guides/how-to-read-the-bitcoin-mempool/",
-        "author": { "@type": "Organization", "name": "Bitcoin Insight", "url": "https://bitcoin-insight.app/" },
+        "author": { "@type": "Person", "name": "Merlin Kreuzkam", "url": "https://bitcoin-insight.app/about/" },
         "publisher": { "@type": "Organization", "name": "Bitcoin Insight", "url": "https://bitcoin-insight.app/", "logo": { "@type": "ImageObject", "url": "https://bitcoin-insight.app/assets/logo.png" } }
       },
       {
@@ -66,7 +68,7 @@
           {
             "@type": "Question",
             "name": "What do vMB and blocks-to-clear mean?",
-            "acceptedAnswer": { "@type": "Answer", "text": "A block holds about 4 million weight units, often shown as roughly 1.5 to 2 vMB of transaction data. Mempool size is measured in virtual megabytes (vMB), and blocks-to-clear is simply that size divided by one block. If the mempool holds 6 vMB, it is about three blocks deep, or roughly 30 minutes of backlog at the typical ten-minute block time." }
+            "acceptedAnswer": { "@type": "Answer", "text": "A block holds about 4 million weight units, which is about 1 vMB of virtual size (the raw serialized data is often 1.5 to 2 MB because SegWit witness data is discounted). Mempool size is measured in virtual megabytes (vMB), and blocks-to-clear is that size divided by one block of roughly 1 vMB. If the mempool holds 6 vMB, it is about six blocks deep, or roughly an hour of backlog at the typical ten-minute block time." }
           },
           {
             "@type": "Question",
@@ -134,6 +136,11 @@
       <p>"Mempool" is short for <em>memory pool</em>. When you send Bitcoin, your transaction is broadcast to the network and every node holds it in memory while it waits to be confirmed. That holding area is the mempool, think of it as the waiting room of unconfirmed transactions.</p>
       <p>A transaction sits in the mempool until a miner includes it in a block. New blocks arrive roughly every ten minutes, and each block can only carry so much data, so the mempool is where transactions queue for their turn. Once a transaction is mined, it leaves the mempool and becomes part of the blockchain.</p>
 
+      <figure class="guide-fig">
+        <picture><source type="image/webp" srcset="../../screenshots/04-mempool.webp"><img src="../../screenshots/04-mempool.png" alt="The live Bitcoin mempool shown in Bitcoin Insight for iPhone, with fee bands and pending transactions" width="300" height="591" loading="lazy"></picture>
+        <figcaption>Reading the mempool live in Bitcoin Insight.</figcaption>
+      </figure>
+
       <h2 id="why">Why the mempool exists</h2>
       <p>Bitcoin produces a new block only about every ten minutes, and each block has a hard size limit. That means block space is scarce, and at busy times more transactions are created than a single block can hold. The mempool is the buffer that absorbs this difference, it lets the network accept transactions instantly while they wait for room in a block.</p>
       <p>Crucially, the mempool is not a single global list. Every node keeps its own copy, and they are usually very similar. Explorers like <a href="https://mempool.space" target="_blank" rel="noopener">mempool.space</a> show you one well-connected node's view, which is what apps such as <a href="/">Bitcoin Insight</a> display on your iPhone.</p>
@@ -157,6 +164,41 @@
       </ul>
       <p>When the mempool is nearly empty, the opposite is true: even the lowest fee band confirms within a block or two, and you can send cheaply. Watching this trend is the single most useful habit for timing a transaction.</p>
 
+      <div class="g-table-wrap">
+        <table class="g-table">
+          <thead>
+            <tr>
+              <th>Mempool state</th>
+              <th>What you're seeing</th>
+              <th>Typical fee pressure</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Empty / quiet</td>
+              <td>Blocks aren't full; little or no backlog</td>
+              <td>Low band, often 1&ndash;2 sat/vB, usually clears soon</td>
+            </tr>
+            <tr>
+              <td>Normal</td>
+              <td>Some backlog, draining within a few blocks</td>
+              <td>Low to medium band is usually enough</td>
+            </tr>
+            <tr>
+              <td>Busy</td>
+              <td>Several blocks of backlog building up</td>
+              <td>A higher sat/vB helps you confirm soon</td>
+            </tr>
+            <tr>
+              <td>Congested</td>
+              <td>Large backlog, many vMB waiting</td>
+              <td>Fees spike; low-fee transactions may wait</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The exact numbers vary with demand, block luck and the moment you look, so treat the bands above as a rough guide rather than fixed thresholds.</p>
+
       <h2 id="bands">Reading the fee bands</h2>
       <p>Most mempool tools, including Bitcoin Insight, summarize the queue into three fee bands. They are estimates of the fee rate likely to get your transaction confirmed in different time windows:</p>
       <ul>
@@ -167,11 +209,11 @@
       <p>The gap between the bands tells you a lot. When low, medium and high are close together, the network is quiet and overpaying buys you little. When they spread far apart, the mempool is busy and choosing the right band can save real money.</p>
 
       <h2 id="vmb">vMB and blocks-to-clear</h2>
-      <p>Mempool size is reported in <strong>virtual megabytes (vMB)</strong>, the total virtual size of all waiting transactions. A single Bitcoin block holds about 4 million weight units, which usually works out to roughly 1.5 to 2 vMB of transactions.</p>
+      <p>Mempool size is reported in <strong>virtual megabytes (vMB)</strong>, the total virtual size of all waiting transactions. A single Bitcoin block holds about 4 million weight units, which is about <strong>1 vMB</strong> of virtual size (the raw serialized data is often 1.5 to 2 MB, because SegWit witness data is discounted when measuring virtual size).</p>
       <p>From that you get <strong>blocks-to-clear</strong>: the mempool size divided by one block's worth of space. It is the most intuitive measure of backlog:</p>
       <ul>
-        <li>If the mempool holds about 2 vMB, it is roughly <strong>one block deep</strong>, your medium-fee transaction should confirm soon.</li>
-        <li>If it holds about 6 vMB, that is roughly <strong>three blocks deep</strong>, or about 30 minutes of backlog at the typical ten-minute block time.</li>
+        <li>If the mempool holds about 1 vMB, it is roughly <strong>one block deep</strong>, your medium-fee transaction should confirm soon.</li>
+        <li>If it holds about 6 vMB, that is roughly <strong>six blocks deep</strong>, or about an hour of backlog at the typical ten-minute block time.</li>
         <li>A backlog of dozens of blocks means low-fee transactions could wait hours, so a higher band is worth it if you need speed.</li>
       </ul>
       <p>Remember these are estimates. Block times vary, and a sudden burst of high-fee transactions can reshuffle the queue. Treat blocks-to-clear as a weather forecast, not a guarantee.</p>
@@ -194,7 +236,7 @@
       <h3>What does mempool congestion mean?</h3>
       <p>Congestion means more transactions are arriving than the next few blocks can confirm, so they pile up in the mempool. Miners pick the highest fee-rate transactions first, so when the backlog grows you need a higher sat/vB fee to confirm quickly, and low-fee transactions may wait hours or longer.</p>
       <h3>What do vMB and blocks-to-clear mean?</h3>
-      <p>A block holds about 4 million weight units, often shown as roughly 1.5 to 2 vMB of transaction data. Mempool size is measured in virtual megabytes (vMB), and blocks-to-clear is simply that size divided by one block. If the mempool holds 6 vMB, it is about three blocks deep, or roughly 30 minutes of backlog at the typical ten-minute block time.</p>
+      <p>A block holds about 4 million weight units, which is about 1 vMB of virtual size (the raw serialized data is often 1.5 to 2 MB because SegWit witness data is discounted). Mempool size is measured in virtual megabytes (vMB), and blocks-to-clear is that size divided by one block of roughly 1 vMB. If the mempool holds 6 vMB, it is about six blocks deep, or roughly an hour of backlog at the typical ten-minute block time.</p>
       <h3>How do I watch the Bitcoin mempool on my iPhone?</h3>
       <p>Use Bitcoin Insight, a native iOS app built on the public mempool.space API. Its dashboard shows live mempool size, low/medium/high sat/vB fee bands and block height, the block explorer lets you track any transaction, and the fee chart shows how congestion is trending. It is free, open source, with no accounts or ads.</p>
     </article>
@@ -214,6 +256,7 @@
         <li><a href="/guides/official-mempool-app-iphone/">Official mempool app for iPhone <span>Is there one, and what to use instead.</span></a></li>
         <li><a href="/guides/good-bitcoin-fee-sat-vb/">What's a good Bitcoin fee (sat/vB)? <span>Pick the cheapest moment to send.</span></a></li>
         <li><a href="/guides/what-is-moscow-time/">What is Moscow time? <span>The sats-per-dollar clock explained.</span></a></li>
+        <li><a href="/guides/bitcoin-block-explorer-app-iphone/">Bitcoin block explorer app for iPhone <span>Look up any transaction, block or address.</span></a></li>
       </ul>
     </nav>
   </main>
@@ -231,7 +274,7 @@
         <a href="https://github.com/Miotares/bitcoin-insight" target="_blank" rel="noopener" data-umami-event="github-click" data-umami-event-location="link">GitHub</a>
       </div>
     </div>
-    <p class="footer-copy">&copy; <span id="year">2026</span> Bitcoin Insight · Free &amp; open source under the MIT License. Not affiliated with Apple or mempool.space.</p>
+    <p class="footer-copy">&copy; <span id="year">2026</span> Bitcoin Insight · Free &amp; open source under the MIT License. Not affiliated with Apple or mempool.space. This website uses cookieless, self-hosted analytics; the app itself has none.</p>
   </footer>
 
   <script>

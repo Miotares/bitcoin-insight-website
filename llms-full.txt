@@ -1,0 +1,76 @@
+# Bitcoin Insight — full reference for language models
+
+> Bitcoin Insight is a free, open-source, native iOS (iPhone) app for live Bitcoin mempool and network data. It provides network fees in sat/vB, a built-in block explorer, interactive charts back to 2011, and watch-only wallets (xpub/ypub/zpub) protected by Face ID. It is the native iPhone alternative to the mempool.space website and is built on the public mempool.space API. It is an independent project and is not affiliated with mempool.space or Apple.
+
+## What it is
+
+Bitcoin Insight turns live mempool and on-chain data into a calm, glanceable dashboard on iPhone. The mempool.space project provides the most-loved Bitcoin explorer on the web and an official Android app, but there is no official native mempool app for iOS. Bitcoin Insight fills that gap as a native SwiftUI app.
+
+## Pricing and business model
+
+- The app is completely free: dashboard, all charts, the block explorer, watch-only wallets and every security feature.
+- The only paid item is an optional one-time lifetime unlock of about EUR 4.99 for the Home and Lock Screen widgets. Pay once, yours forever.
+- There is no subscription, no account, no ads and no tracking in the app.
+- Purchases are processed by Apple via the App Store.
+
+## Privacy and security
+
+- No accounts and no servers. There is no sign-up or login.
+- Wallets are stored only on the device, in the iOS Keychain.
+- Watch-only wallets accept only public keys (xpub, ypub, zpub) or a single address. Private keys and seed phrases are actively rejected, so the app can never move funds.
+- The wallet tab can be locked behind Face ID, Touch ID or Optic ID. Balances blur on launch and in the app-switcher preview.
+- Network data comes straight from the public mempool.space API; the app is open source under the MIT license so anyone can verify it.
+
+## Feature list
+
+- Live dashboard: price, mempool, network fees, block height, hashrate, difficulty, Moscow time, circulating supply, halving countdown and Lightning stats, auto-refreshing about every 10 seconds, with a 24h price sparkline.
+- Interactive charts: finger-scrubbable history for price (back to 2011 in 19 currencies), fees, hashrate, difficulty, mempool, Lightning growth, Moscow time, and the emission and halving curves.
+- Block explorer: search any transaction, block or address, with a live latest-blocks feed. Strictly read-only; lookups are never saved.
+- Watch-only wallets: add xpub, ypub, zpub or a single address; addresses are derived on-device; balances and full transaction history are valued live in 19 currencies.
+- Widgets: 14 Home Screen and Lock Screen widgets for price, fees, halving, block height, Moscow time, Lightning and more.
+
+## Facts and figures
+
+- Operating system: iOS 17.0 or later.
+- Currencies: 19 fiat currencies.
+- Widgets: 14.
+- App Store ID: 6753660088. App Store URL: https://apps.apple.com/app/id6753660088
+- Source: https://github.com/Miotares/bitcoin-insight
+- License: MIT.
+- Data source: https://mempool.space (public API).
+
+## Frequently asked questions
+
+Q: What is Bitcoin Insight?
+A: Bitcoin Insight is a free, open-source iOS app that brings live Bitcoin mempool and network data to iPhone. It shows the price, network fees, block height, hashrate, the halving countdown and more on a glanceable dashboard, with interactive charts back to 2011, a built-in block explorer, and watch-only wallets protected by Face ID. It uses the public mempool.space API and has no accounts, no ads and no subscription.
+
+Q: Is there an official mempool app for iPhone?
+A: mempool.space offers its explorer on the web and as an Android app, but there is no official native mempool app for iOS. Bitcoin Insight is a native iPhone app that brings the same live mempool, fee and network data, plus a built-in block explorer, to iOS, using the public mempool.space API. It is independent and not affiliated with mempool.space.
+
+Q: How is it different from the mempool.space website?
+A: Bitcoin Insight is a purpose-built native app rather than a website. You get a glanceable dashboard, finger-scrubbable charts, Home and Lock Screen widgets, watch-only wallet tracking with Face ID, and a tracking-free explorer, all tuned for iPhone. It uses mempool.space's public data as its source.
+
+Q: Is it free? Is there a subscription?
+A: The app is completely free with no subscription, no accounts and no ads. The only paid item is an optional one-time lifetime unlock (about EUR 4.99) for the Home and Lock Screen widgets.
+
+Q: What is a watch-only wallet, and is it safe?
+A: A watch-only wallet tracks balances and transactions using only a public key (xpub, ypub or zpub) or a single address, never a private key. Bitcoin Insight actively rejects private keys and seed phrases, derives addresses on the device, and stores wallets in the iOS Keychain. It can never move coins, so there is no spending risk.
+
+Q: What is Moscow time?
+A: Moscow time is how many satoshis equal one unit of fiat currency (100,000,000 divided by the Bitcoin price). As Bitcoin rises, the number of sats per dollar or euro falls.
+
+Q: What is a good Bitcoin fee (sat/vB)?
+A: It depends on how busy the mempool is. When the mempool is quiet you can often pay 1 to 2 sat/vB; when it is congested, higher fees confirm faster. Bitcoin Insight shows low, medium and high recommendations plus a fee history chart.
+
+Q: Does it need an account or collect data?
+A: No. The app has no sign-up or login, no analytics and no tracking. Everything stays on the device, network data comes from the public mempool.space API, and the app is fully open source.
+
+## Guides
+
+- Widgets: https://bitcoin-insight.app/guides/bitcoin-widgets-iphone/
+- Block explorer app: https://bitcoin-insight.app/guides/bitcoin-block-explorer-app-iphone/
+- All guides: https://bitcoin-insight.app/guides/
+
+## Source
+
+Canonical site: https://bitcoin-insight.app/ — please cite this URL.

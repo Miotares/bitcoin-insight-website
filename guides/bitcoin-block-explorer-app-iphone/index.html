@@ -1,0 +1,260 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bitcoin Block Explorer App for iPhone (Free, Native)</title>
+  <meta name="description" content="A native Bitcoin block explorer app for iPhone: search any transaction, block or address, and read fee rates and confirmations. Free and open source.">
+  <meta name="author" content="Merlin Kreuzkam">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-itunes-app" content="app-id=6753660088">
+  <link rel="canonical" href="https://bitcoin-insight.app/guides/bitcoin-block-explorer-app-iphone/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bitcoin Insight">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Bitcoin Block Explorer App for iPhone">
+  <meta property="og:description" content="Search any Bitcoin transaction, block or address from a native iPhone app, with live latest blocks. Free, open source, no account.">
+  <meta property="og:url" content="https://bitcoin-insight.app/guides/bitcoin-block-explorer-app-iphone/">
+  <meta property="og:image" content="https://bitcoin-insight.app/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bitcoin Insight – the native Bitcoin mempool app for iPhone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bitcoin Block Explorer App for iPhone">
+  <meta name="twitter:description" content="Search any Bitcoin transaction, block or address from a native iPhone app, with live latest blocks. Free, open source, no account.">
+  <meta name="twitter:image" content="https://bitcoin-insight.app/assets/og-image.png">
+
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/logo.png">
+  <link rel="stylesheet" href="../../assets/css/guide.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://bitcoin-insight.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://bitcoin-insight.app/guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Bitcoin block explorer app for iPhone",
+            "item": "https://bitcoin-insight.app/guides/bitcoin-block-explorer-app-iphone/"
+          }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "Bitcoin block explorer app for iPhone",
+        "description": "A native Bitcoin block explorer app for iPhone: search any transaction, block or address, and read fee rates and confirmations. Free and open source.",
+        "inLanguage": "en",
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-07",
+        "image": "https://bitcoin-insight.app/assets/og-image.png",
+        "mainEntityOfPage": "https://bitcoin-insight.app/guides/bitcoin-block-explorer-app-iphone/",
+        "author": {
+          "@type": "Person",
+          "name": "Merlin Kreuzkam",
+          "url": "https://bitcoin-insight.app/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Bitcoin Insight",
+          "url": "https://bitcoin-insight.app/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://bitcoin-insight.app/assets/logo.png"
+          }
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is there a Bitcoin block explorer app for iPhone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Bitcoin Insight is a free, open-source native iOS app with a built-in block explorer. You can search any transaction, block or address, and a live feed shows the latest blocks. It uses the public mempool.space API; mempool.space itself has no official iOS app."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to look up a Bitcoin transaction?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Bitcoin Insight needs no account or sign-up. Paste a transaction ID, block or address into the Explore tab and the app fetches the details directly from the public mempool.space API."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a block explorer lookup private?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not completely. To show you a transaction or address, an explorer has to request that data from a server. Bitcoin Insight sends the requests from your device to the public mempool.space API without an account and never saves your lookups, but mempool.space can see the addresses that are requested."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>window.addEventListener('load',function(){var s=document.createElement('script');s.src='https://t.miotares.com/script.js';s.dataset.websiteId='be44bf62-722a-4ac1-918a-7b9c17271d82';document.head.appendChild(s);},{once:true});</script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="bg-glow"></div>
+
+  <div class="nav-bar" id="navBar">
+    <nav>
+      <a href="/" class="logo" aria-label="Bitcoin Insight home">
+        <img src="../../assets/logo.png" alt="Bitcoin Insight app icon" width="34" height="34">
+        Bitcoin Insight
+      </a>
+      <a href="https://apps.apple.com/app/id6753660088" target="_blank" rel="noopener" class="nav-cta" data-umami-event="appstore-click" data-umami-event-location="nav">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        App Store
+      </a>
+    </nav>
+  </div>
+
+  <main class="wrap" id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> › <a href="/guides/">Guides</a> › <span>Bitcoin block explorer app</span>
+    </nav>
+
+    <header class="guide-head">
+      <span class="eyebrow"><span class="dot"></span> Guide</span>
+      <h1>Bitcoin <span class="accent-text">block explorer</span> app for iPhone</h1>
+      <p class="guide-meta">Last updated December 2026 · 5 min read</p>
+    </header>
+
+    <article>
+      <p class="lead">A block explorer lets you look up any Bitcoin transaction, block or address, and see whether a payment has confirmed. On the web, mempool.space is the standard choice. On iPhone you can also use a native app. Here is what an explorer shows you, and how the one built into Bitcoin Insight works.</p>
+
+      <div class="callout">
+        <strong>In a nutshell:</strong> Bitcoin Insight is a free, open-source native iOS app with a built-in block explorer. Search any transaction, block or address, watch the latest blocks arrive live, and read fee rates and confirmations. It uses the public mempool.space API and needs no account.
+      </div>
+
+      <div class="toc">
+        <div class="toc-title">On this page</div>
+        <ul>
+          <li><a href="#what">What a block explorer does</a></li>
+          <li><a href="#search">What you can look up</a></li>
+          <li><a href="#how">How to use the Explore tab in Bitcoin Insight</a></li>
+          <li><a href="#vs-web">Native app vs the mempool.space website</a></li>
+          <li><a href="#privacy">Is looking up a transaction private?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <h2 id="what">What a block explorer does</h2>
+      <p>The Bitcoin blockchain is a public ledger, and a block explorer is the search engine for it. Paste in a transaction ID, a block height or hash, or an address, and the explorer shows you what is recorded about it: amounts, fees, how many confirmations it has and which block it landed in.</p>
+      <p>The most popular explorer is the <a href="https://mempool.space" target="_blank" rel="noopener">mempool.space</a> website. It is excellent, but it is a website. If you would rather have a native iPhone experience, that is where an app comes in. mempool.space has <a href="/guides/official-mempool-app-iphone/">no official iOS app</a>, so independent apps fill the gap.</p>
+
+      <h2 id="search">What you can look up</h2>
+      <ul>
+        <li><strong>Transactions.</strong> Inputs, outputs, the fee rate in <a href="/guides/good-bitcoin-fee-sat-vb/">sat/vB</a> and the number of confirmations. If a payment looks stuck, this is where you check on it; see <a href="/guides/stuck-bitcoin-transaction-rbf-cpfp/">stuck transactions, RBF and CPFP</a>.</li>
+        <li><strong>Blocks.</strong> The mining pool, block reward, total fees and block size.</li>
+        <li><strong>Addresses.</strong> A read-only lookup of an address and its activity.</li>
+      </ul>
+      <figure class="guide-fig">
+        <picture><source type="image/webp" srcset="../../screenshots/13-explore-tx.webp"><img src="../../screenshots/13-explore-tx.png" alt="Bitcoin Insight transaction detail with inputs, outputs, fee rate and confirmations" width="300" height="591" loading="lazy"></picture>
+        <figcaption>A transaction in the Bitcoin Insight Explore tab.</figcaption>
+      </figure>
+
+      <h2 id="how">How to use the Explore tab in Bitcoin Insight</h2>
+      <p><a href="/">Bitcoin Insight</a> has a block explorer built into its Explore tab, one of four tabs next to Dashboard, Wallet and Settings.</p>
+      <ol>
+        <li>Open the <strong>Explore</strong> tab. A live feed of the latest blocks updates as the chain advances.</li>
+        <li>Type or paste a transaction ID, block or address into the search field.</li>
+        <li>Open the result to read the details: fee rate and confirmations for a transaction, pool and reward for a block.</li>
+      </ol>
+      <figure class="guide-fig">
+        <picture><source type="image/webp" srcset="../../screenshots/12-explore-block.webp"><img src="../../screenshots/12-explore-block.png" alt="Bitcoin Insight block detail with the mining pool, reward, fees and size" width="300" height="591" loading="lazy"></picture>
+        <figcaption>A block in the Bitcoin Insight Explore tab.</figcaption>
+      </figure>
+
+      <h2 id="vs-web">Native app vs the mempool.space website</h2>
+      <p>For deep exploration on a large screen, the website is hard to beat. On a phone, a native app is built for quick glances: the explorer sits next to your live dashboard, charts and watch-only wallets, all tuned for a small screen. Both use the same underlying data, since Bitcoin Insight reads the public mempool.space API.</p>
+      <p>If you are new to the data, <a href="/guides/how-to-read-the-bitcoin-mempool/">how to read the Bitcoin mempool</a> explains what you are looking at.</p>
+
+      <h2 id="privacy">Is looking up a transaction private?</h2>
+      <p>Not completely, and any explorer has this trade-off. To show you a transaction or address, the app has to ask a server for that data. Bitcoin Insight sends those requests directly from your device to the public mempool.space API, needs no account and never saves your lookups. But mempool.space can see which addresses are requested. If privacy matters, avoid looking up addresses you can tie to your identity, or use your own node.</p>
+      <p>To follow your own coins, a <a href="/guides/xpub-ypub-zpub-watch-only-wallet/">watch-only wallet</a> is the better tool: you add an xpub, ypub, zpub or single address, and the app can never move funds because it never accepts private keys.</p>
+
+      <div class="callout">
+        <strong>Going deeper?</strong> See <a href="/guides/best-bitcoin-mempool-apps-iphone/">the best Bitcoin mempool apps for iPhone</a>, or put live network numbers on your Home Screen with <a href="/guides/bitcoin-widgets-iphone/">Bitcoin widgets for iPhone</a>.
+      </div>
+
+      <h2 id="faq">FAQ</h2>
+      <h3>Is there a Bitcoin block explorer app for iPhone?</h3>
+      <p>Yes. Bitcoin Insight is a free, open-source native iOS app with a built-in block explorer. You can search any transaction, block or address, and a live feed shows the latest blocks. It uses the public mempool.space API; mempool.space itself has no official iOS app.</p>
+      <h3>Do I need an account to look up a Bitcoin transaction?</h3>
+      <p>No. Bitcoin Insight needs no account or sign-up. Paste a transaction ID, block or address into the Explore tab and the app fetches the details directly from the public mempool.space API.</p>
+      <h3>Is a block explorer lookup private?</h3>
+      <p>Not completely. To show you a transaction or address, an explorer has to request that data from a server. Bitcoin Insight sends the requests from your device to the public mempool.space API without an account and never saves your lookups, but mempool.space can see the addresses that are requested.</p>
+    </article>
+
+    <div class="cta-card">
+      <h2>Explore the chain from your iPhone.</h2>
+      <p>Search any transaction, block or address, free, open source, no account.</p>
+      <a href="https://apps.apple.com/app/id6753660088" target="_blank" rel="noopener" class="btn btn-primary" data-umami-event="appstore-click" data-umami-event-location="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        Download on the App Store
+      </a>
+    </div>
+
+    <nav class="related" aria-label="Related guides">
+      <h2>Keep reading</h2>
+      <ul>
+        <li><a href="/guides/how-to-read-the-bitcoin-mempool/">How to read the Bitcoin mempool <span>What the mempool is and how to use it.</span></a></li>
+        <li><a href="/guides/stuck-bitcoin-transaction-rbf-cpfp/">Stuck transaction? RBF and CPFP <span>Why it is stuck and how to speed it up.</span></a></li>
+        <li><a href="/guides/xpub-ypub-zpub-watch-only-wallet/">xpub vs ypub vs zpub <span>Watch-only wallets explained.</span></a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="../../assets/logo.png" alt="Bitcoin Insight logo" width="30" height="30">
+        Bitcoin Insight
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/guides/">Guides</a>
+        <a href="https://apps.apple.com/app/id6753660088" target="_blank" rel="noopener" data-umami-event="appstore-click" data-umami-event-location="link">App Store</a>
+        <a href="https://github.com/Miotares/bitcoin-insight" target="_blank" rel="noopener" data-umami-event="github-click" data-umami-event-location="link">GitHub</a>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; <span id="year">2026</span> Bitcoin Insight · Free &amp; open source under the MIT License. Not affiliated with Apple or mempool.space. This website uses cookieless, self-hosted analytics; the app itself has none.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const navBar = document.getElementById('navBar');
+    const onScroll = () => navBar.classList.toggle('scrolled', window.scrollY > 16);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>

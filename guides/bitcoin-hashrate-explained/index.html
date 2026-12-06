@@ -1,0 +1,270 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bitcoin Hashrate Explained (EH/s, and Why It Matters)</title>
+  <meta name="description" content="Bitcoin hashrate is the total computing power miners use to secure the network, measured in hashes per second, today around 1,000 EH/s. Here's what it means.">
+  <meta name="author" content="Merlin Kreuzkam">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-itunes-app" content="app-id=6753660088">
+  <link rel="canonical" href="https://bitcoin-insight.app/guides/bitcoin-hashrate-explained/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bitcoin Insight">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Bitcoin Hashrate Explained (EH/s, and Why It Matters)">
+  <meta property="og:description" content="Hashrate is the total computing power miners use to secure Bitcoin, measured in hashes per second, today around 1,000 EH/s. Here's what it means.">
+  <meta property="og:url" content="https://bitcoin-insight.app/guides/bitcoin-hashrate-explained/">
+  <meta property="og:image" content="https://bitcoin-insight.app/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bitcoin Insight – the native Bitcoin mempool app for iPhone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bitcoin Hashrate Explained (EH/s, and Why It Matters)">
+  <meta name="twitter:description" content="Hashrate is the computing power securing Bitcoin, measured in hashes per second, today around 1,000 EH/s.">
+  <meta name="twitter:image" content="https://bitcoin-insight.app/assets/og-image.png">
+
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/logo.png">
+  <link rel="stylesheet" href="../../assets/css/guide.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://bitcoin-insight.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://bitcoin-insight.app/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Bitcoin hashrate explained", "item": "https://bitcoin-insight.app/guides/bitcoin-hashrate-explained/" }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "Bitcoin Hashrate Explained (EH/s, and Why It Matters)",
+        "description": "Bitcoin hashrate is the total computing power miners use to secure the network, measured in hashes per second, today around 1,000 EH/s. Here is what it means.",
+        "inLanguage": "en",
+        "datePublished": "2026-06-29",
+        "dateModified": "2026-12-07",
+        "image": "https://bitcoin-insight.app/assets/og-image.png",
+        "mainEntityOfPage": "https://bitcoin-insight.app/guides/bitcoin-hashrate-explained/",
+        "author": { "@type": "Person", "name": "Merlin Kreuzkam", "url": "https://bitcoin-insight.app/about/" },
+        "publisher": { "@type": "Organization", "name": "Bitcoin Insight", "url": "https://bitcoin-insight.app/", "logo": { "@type": "ImageObject", "url": "https://bitcoin-insight.app/assets/logo.png" } }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a good Bitcoin hashrate?",
+            "acceptedAnswer": { "@type": "Answer", "text": "There is no single target number. In general, higher is more secure, because more computing power makes the network harder and more expensive to attack. The meaningful signal is the trend: hashrate has climbed over years as mining hardware improves and more miners come online, so a healthy network is one where the long-run trend keeps rising. A short dip after a price drop or a regional outage is normal and usually recovers." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a higher hashrate mean a higher price?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Not directly. There is no proven causal link in either direction, and you should be cautious of anyone who claims one. Over long periods price and hashrate have often trended up together, partly because a higher price funds more mining, but hashrate also responds to hardware efficiency, energy costs and miner economics. Treat hashrate as a security and network-health indicator, not a price prediction tool." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can the Bitcoin hashrate be attacked?",
+            "acceptedAnswer": { "@type": "Answer", "text": "In theory an attacker would need to control a sustained majority of the hashrate, often called a 51 percent attack, to reorder or censor recent transactions, and even then they could not steal coins or change old history. At the current scale of hundreds of exahashes per second, acquiring and powering that much hardware would be extraordinarily expensive, which is the practical reason the network is considered secure." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>window.addEventListener('load',function(){var s=document.createElement('script');s.src='https://t.miotares.com/script.js';s.dataset.websiteId='be44bf62-722a-4ac1-918a-7b9c17271d82';document.head.appendChild(s);},{once:true});</script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="bg-glow"></div>
+
+  <div class="nav-bar" id="navBar">
+    <nav>
+      <a href="/" class="logo" aria-label="Bitcoin Insight home">
+        <img src="../../assets/logo.png" alt="Bitcoin Insight app icon" width="34" height="34">
+        Bitcoin Insight
+      </a>
+      <a href="https://apps.apple.com/app/id6753660088" target="_blank" rel="noopener" class="nav-cta" data-umami-event="appstore-click" data-umami-event-location="nav">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        App Store
+      </a>
+    </nav>
+  </div>
+
+  <main class="wrap" id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> › <a href="/guides/">Guides</a> › <span>Bitcoin hashrate explained</span>
+    </nav>
+
+    <header class="guide-head">
+      <span class="eyebrow"><span class="dot"></span> Guide</span>
+      <h1>Bitcoin <span class="accent-text">hashrate</span> explained (EH/s, and why it matters)</h1>
+      <p class="guide-meta">Last updated December 2026 · 6 min read</p>
+    </header>
+
+    <article>
+      <p class="lead">Hashrate is the total computational power that miners are using to secure the Bitcoin network, measured in hashes per second. Today it sits in the hundreds of exahashes per second (EH/s), meaning the network performs hundreds of quintillion guesses every second to find the next block.</p>
+
+      <div class="callout">
+        <strong>In a nutshell:</strong> more hashrate means more energy and hardware standing behind Bitcoin, which makes the chain harder and more expensive to attack. It's measured in hashes per second and reported in EH/s. Difficulty, a separate dial, retargets every 2016 blocks to keep blocks landing near 10 minutes apart no matter how the hashrate moves.
+      </div>
+
+      <div class="toc">
+        <div class="toc-title">On this page</div>
+        <ul>
+          <li><a href="#what">What hashrate is</a></li>
+          <li><a href="#measured">How it is measured</a></li>
+          <li><a href="#why">Why hashrate matters</a></li>
+          <li><a href="#difficulty">Hashrate vs difficulty</a></li>
+          <li><a href="#moves">What moves the hashrate</a></li>
+          <li><a href="#live">See the hashrate live on iPhone</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <h2 id="what">What hashrate is</h2>
+      <p>Bitcoin miners compete to add the next block by repeatedly running a one-way function, SHA-256, on candidate block headers. Each attempt is a "hash": a guess. The network only accepts a block whose hash falls below a target value, so miners change a small number in the header and try again, billions upon billions of times a second, until someone gets lucky. <strong>Hashrate is simply the speed of all that guessing, added up across every miner on the planet.</strong></p>
+      <p>Because no shortcut exists, finding a valid hash is pure brute force. That's the point: the only way to produce blocks is to spend real computation, and real computation costs real electricity and hardware. The combined guessing speed of the whole network is its hashrate, and it's one of the cleanest single numbers you can look at to gauge how much work is protecting Bitcoin right now.</p>
+
+      <h2 id="measured">How it is measured (units scale)</h2>
+      <p>Hashrate is counted in hashes per second (H/s), but the raw network figure is so large that we use metric prefixes to keep it readable. Each step up is a thousand times bigger than the last:</p>
+      <div class="g-table-wrap">
+        <table class="g-table">
+          <thead>
+            <tr>
+              <th>Unit</th>
+              <th>Hashes per second</th>
+              <th>In words</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1 kH/s (kilohash)</td>
+              <td>10<sup>3</sup> H/s</td>
+              <td>Thousand</td>
+            </tr>
+            <tr>
+              <td>1 MH/s (megahash)</td>
+              <td>10<sup>6</sup> H/s</td>
+              <td>Million</td>
+            </tr>
+            <tr>
+              <td>1 GH/s (gigahash)</td>
+              <td>10<sup>9</sup> H/s</td>
+              <td>Billion</td>
+            </tr>
+            <tr>
+              <td>1 TH/s (terahash)</td>
+              <td>10<sup>12</sup> H/s</td>
+              <td>Trillion</td>
+            </tr>
+            <tr>
+              <td>1 PH/s (petahash)</td>
+              <td>10<sup>15</sup> H/s</td>
+              <td>Quadrillion</td>
+            </tr>
+            <tr>
+              <td>1 EH/s (exahash)</td>
+              <td>10<sup>18</sup> H/s</td>
+              <td>Quintillion</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The total network hashrate is currently around <strong>1,000 EH/s</strong>, roughly a zettahash (a thousand quintillion hashes) every second. We deliberately don't print a specific figure here because it drifts constantly; the exact live number is shown in the app. For scale, a single modern home computer might manage a few million hashes per second, so it would take an unimaginable number of them to rival the purpose-built mining machines (ASICs) that do this work today.</p>
+      <p>One important caveat: the network's "true" hashrate can't be measured directly. It's estimated from how quickly blocks are actually being found relative to the current difficulty, which is why short-term readings wobble even when the underlying mining power is steady. Over a few days the estimate settles down.</p>
+
+      <h2 id="why">Why hashrate matters (security and the cost of a 51% attack)</h2>
+      <p>Hashrate is the backbone of Bitcoin's security model. To rewrite recent history, an attacker would need to out-mine everyone else combined, controlling a sustained majority of the hashrate, the scenario usually called a <strong>51% attack</strong>. With that majority they could, for a time, reorder or exclude recent transactions and attempt to double-spend their own coins.</p>
+      <p>Even then, the powers are narrow. A majority attacker <em>cannot</em> steal coins from other people's wallets, create coins out of thin air, or rewrite deep, well-confirmed history, the rules every honest node enforces still apply. What they could do is disruptive but bounded, and crucially it gets undone the moment honest hashrate regains the majority.</p>
+      <p>The reason this stays theoretical is cost. At around 1,000 EH/s, an attacker would have to acquire, house and power more mining hardware than the rest of the world's miners combined, an outlay running to many billions, before earning anything, and the attack would likely crash the value of the very coins they're attacking. <strong>The higher the hashrate, the higher that bar, which is why a rising hashrate is generally read as a healthier, more secure network.</strong></p>
+
+      <h2 id="difficulty">Hashrate vs difficulty</h2>
+      <p>Hashrate and difficulty are easy to confuse, but they're different dials. <strong>Hashrate</strong> is how much guessing power is online. <strong>Difficulty</strong> is how hard the network makes each block's target, and it exists to keep block times stable no matter how the hashrate changes.</p>
+      <p>Bitcoin aims for one block roughly every 10 minutes. If more miners switch on, blocks start arriving faster; if miners leave, blocks slow down. To correct this, the protocol <strong>retargets difficulty every 2016 blocks, about every two weeks</strong>. It looks at how long those 2016 blocks actually took and adjusts: if they came in faster than two weeks, difficulty rises; slower, and it falls. The goal is always to nudge the average back toward 10 minutes.</p>
+      <p>So the two move together over time, more hashrate eventually pushes difficulty up, and the rising difficulty is what keeps block times near 10 minutes instead of speeding up indefinitely. If you're curious how this same clockwork drives Bitcoin's issuance schedule, see <a href="/guides/when-is-the-next-bitcoin-halving/">when the next Bitcoin halving is</a>.</p>
+
+      <h2 id="moves">What moves the hashrate</h2>
+      <p>Hashrate isn't constant, it responds to the economics and physics of mining. The main drivers:</p>
+      <ul>
+        <li><strong>Price.</strong> When Bitcoin's price rises, mining becomes more profitable, so more machines are switched on and new ones are ordered. A sustained price fall can push higher-cost miners offline, easing hashrate down.</li>
+        <li><strong>Hardware efficiency.</strong> Each new generation of ASIC produces more hashes per watt. As efficient machines replace older ones, the network can add hashrate even when energy use grows more slowly.</li>
+        <li><strong>Energy and location.</strong> Miners chase the cheapest electricity, often stranded or surplus power, so seasonal energy prices, grid curtailment and weather all nudge hashrate up or down regionally.</li>
+        <li><strong>Events and policy.</strong> Regulation, large miners relocating, a halving squeezing margins, or a regional outage can cause visible dips. These usually recover as hardware comes back online elsewhere.</li>
+      </ul>
+      <p>Because of all this, the day-to-day chart is jagged, but the multi-year trend has been firmly upward as Bitcoin has matured. That long-run direction, rather than any single reading, is the signal worth watching.</p>
+
+      <h2 id="live">See the hashrate live on iPhone</h2>
+      <p>The clearest way to build intuition for hashrate is to watch it over time. <a href="/">Bitcoin Insight</a> puts the live network hashrate on its dashboard alongside difficulty, block height, fees and the <a href="/guides/how-to-read-the-bitcoin-mempool/">mempool</a>, and its finger-scrubbable chart lets you trace the history and see those dips and recoveries for yourself.</p>
+      <figure class="guide-fig">
+        <picture><source type="image/webp" srcset="../../screenshots/23-hashrate.webp"><img src="../../screenshots/23-hashrate.png" alt="Bitcoin network hashrate chart over time in Bitcoin Insight for iPhone" width="300" height="591" loading="lazy"></picture>
+        <figcaption>The network hashrate chart in Bitcoin Insight.</figcaption>
+      </figure>
+      <p>It's a free, native iOS app (iOS 17+) that pulls live data from the public mempool.space API, with no accounts, no ads and no tracking. The only paid item is a one-time unlock for the Home and Lock Screen widgets, there's no subscription. The app is open source under the MIT license and independent, not affiliated with mempool.space or Apple.</p>
+
+      <div class="callout">
+        <strong>Want the bigger picture?</strong> Hashrate, difficulty and the halving are all parts of one system. Read <a href="/guides/when-is-the-next-bitcoin-halving/">when the next halving is</a> and <a href="/guides/how-to-read-the-bitcoin-mempool/">how to read the mempool</a> to connect the dots.
+      </div>
+
+      <h2 id="faq">FAQ</h2>
+      <h3>What is a good Bitcoin hashrate?</h3>
+      <p>There is no single target number. In general, higher is more secure, because more computing power makes the network harder and more expensive to attack. The meaningful signal is the trend: hashrate has climbed over years as mining hardware improves and more miners come online, so a healthy network is one where the long-run trend keeps rising. A short dip after a price drop or a regional outage is normal and usually recovers.</p>
+      <h3>Does a higher hashrate mean a higher price?</h3>
+      <p>Not directly. There is no proven causal link in either direction, and you should be cautious of anyone who claims one. Over long periods price and hashrate have often trended up together, partly because a higher price funds more mining, but hashrate also responds to hardware efficiency, energy costs and miner economics. Treat hashrate as a security and network-health indicator, not a price prediction tool.</p>
+      <h3>Can the Bitcoin hashrate be attacked?</h3>
+      <p>In theory an attacker would need to control a sustained majority of the hashrate, often called a 51 percent attack, to reorder or censor recent transactions, and even then they could not steal coins or change old history. At the current scale of hundreds of exahashes per second, acquiring and powering that much hardware would be extraordinarily expensive, which is the practical reason the network is considered secure.</p>
+    </article>
+
+    <div class="cta-card">
+      <h2>Watch the hashrate live.</h2>
+      <p>Live hashrate, difficulty, fees and a block explorer, free, on your iPhone.</p>
+      <a href="https://apps.apple.com/app/id6753660088" target="_blank" rel="noopener" class="btn btn-primary" data-umami-event="appstore-click" data-umami-event-location="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        Download on the App Store
+      </a>
+    </div>
+
+    <nav class="related" aria-label="Related guides">
+      <h2>Keep reading</h2>
+      <ul>
+        <li><a href="/guides/when-is-the-next-bitcoin-halving/">When is the next Bitcoin halving? <span>The countdown and why it matters.</span></a></li>
+        <li><a href="/guides/how-to-read-the-bitcoin-mempool/">How to read the Bitcoin mempool <span>What the mempool is and how to use it.</span></a></li>
+        <li><a href="/guides/official-mempool-app-iphone/">Official mempool app for iPhone <span>The native mempool app for iOS.</span></a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="../../assets/logo.png" alt="Bitcoin Insight logo" width="30" height="30">
+        Bitcoin Insight
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/guides/">Guides</a>
+        <a href="https://apps.apple.com/app/id6753660088" target="_blank" rel="noopener" data-umami-event="appstore-click" data-umami-event-location="link">App Store</a>
+        <a href="https://github.com/Miotares/bitcoin-insight" target="_blank" rel="noopener" data-umami-event="github-click" data-umami-event-location="link">GitHub</a>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; <span id="year">2026</span> Bitcoin Insight · Free &amp; open source under the MIT License. Not affiliated with Apple or mempool.space. This website uses cookieless, self-hosted analytics; the app itself has none.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const navBar = document.getElementById('navBar');
+    const onScroll = () => navBar.classList.toggle('scrolled', window.scrollY > 16);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>

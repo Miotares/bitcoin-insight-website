@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -52,7 +54,7 @@
         "dateModified": "2026-06-29",
         "image": "https://bitcoin-insight.app/assets/og-image.png",
         "mainEntityOfPage": "https://bitcoin-insight.app/guides/good-bitcoin-fee-sat-vb/",
-        "author": { "@type": "Organization", "name": "Bitcoin Insight", "url": "https://bitcoin-insight.app/" },
+        "author": { "@type": "Person", "name": "Merlin Kreuzkam", "url": "https://bitcoin-insight.app/about/" },
         "publisher": { "@type": "Organization", "name": "Bitcoin Insight", "url": "https://bitcoin-insight.app/", "logo": { "@type": "ImageObject", "url": "https://bitcoin-insight.app/assets/logo.png" } }
       },
       {
@@ -133,6 +135,11 @@
       <p>Bitcoin fees aren't priced per transaction or per dollar sent, they're priced by size. The unit is <strong>satoshis per virtual byte</strong>, written <strong>sat/vB</strong>. A satoshi is one hundred-millionth of a bitcoin, and a virtual byte ("vbyte") measures how much space your transaction takes up in a block.</p>
       <p>So your total fee is roughly <em>your transaction's size in vbytes × the sat/vB rate you choose</em>. A simple payment might be around 140 vBytes; a transaction that sweeps many small inputs can be far larger. That's why two people sending the same amount of bitcoin can pay very different fees, the fee follows the data footprint, not the value. Miners order the mempool by sat/vB and fill each block with the highest-paying transactions first, which is the whole reason this single number matters so much.</p>
 
+      <figure class="guide-fig">
+        <picture><source type="image/webp" srcset="../../screenshots/15-chart-fees.webp"><img src="../../screenshots/15-chart-fees.png" alt="Network fee history chart in sat/vB inside Bitcoin Insight for iPhone" width="300" height="591" loading="lazy"></picture>
+        <figcaption>Fee history (sat/vB) in Bitcoin Insight, pick a calm moment to send.</figcaption>
+      </figure>
+
       <h2 id="recommendations">How the low / medium / high recommendations work</h2>
       <p>Most fee trackers, including <a href="/">Bitcoin Insight</a>, show three suggested rates. They're estimates of what it takes to get confirmed within a certain number of blocks, based on what's currently waiting in the mempool:</p>
       <ul>
@@ -145,6 +152,41 @@
       <h2 id="congestion">Why the right fee depends on mempool congestion</h2>
       <p>Bitcoin produces a new block roughly every 10 minutes, and each block has limited space. When fewer transactions are waiting than blocks can clear, there's no competition and fees fall toward the network minimum. When more transactions pile up than blocks can absorb, senders bid against each other and the going rate climbs.</p>
       <p>That backlog is the <a href="/guides/how-to-read-the-bitcoin-mempool/">mempool</a>. Watching it is the single best way to judge fees: a near-empty mempool means you can pay a few sat/vB and still confirm quickly, while a deep backlog means the low rate might take hours. If you understand the mempool, you understand fees, they're two views of the same thing.</p>
+
+      <div class="g-table-wrap">
+        <table class="g-table">
+          <thead>
+            <tr>
+              <th scope="col">Mempool condition</th>
+              <th scope="col">Typical sat/vB range</th>
+              <th scope="col">What to expect</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Quiet</td>
+              <td>1-2 sat/vB</td>
+              <td>Confirms within a few blocks eventually</td>
+            </tr>
+            <tr>
+              <td>Normal</td>
+              <td>~5-30 sat/vB</td>
+              <td>Next few blocks</td>
+            </tr>
+            <tr>
+              <td>Busy</td>
+              <td>~30-100 sat/vB</td>
+              <td>Confirm soon</td>
+            </tr>
+            <tr>
+              <td>Congested</td>
+              <td>100+ sat/vB</td>
+              <td>Fast confirmation</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">These are illustrative ranges only and they change constantly, sometimes within minutes. Treat them as a rough feel, never a fixed price, and always check the live mempool and current sat/vB rates before you send.</p>
 
       <h2 id="avoid-overpaying">How to avoid overpaying</h2>
       <p>Overpaying usually comes from guessing instead of checking. A few habits keep fees low:</p>
@@ -214,7 +256,7 @@
         <a href="https://github.com/Miotares/bitcoin-insight" target="_blank" rel="noopener" data-umami-event="github-click" data-umami-event-location="link">GitHub</a>
       </div>
     </div>
-    <p class="footer-copy">&copy; <span id="year">2026</span> Bitcoin Insight · Free &amp; open source under the MIT License. Not affiliated with Apple or mempool.space.</p>
+    <p class="footer-copy">&copy; <span id="year">2026</span> Bitcoin Insight · Free &amp; open source under the MIT License. Not affiliated with Apple or mempool.space. This website uses cookieless, self-hosted analytics; the app itself has none.</p>
   </footer>
 
   <script>
