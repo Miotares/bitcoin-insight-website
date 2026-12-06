@@ -880,6 +880,14 @@
     .faq-item[open] summary .chev { transform: rotate(180deg); color: var(--accent); }
     .faq-item .faq-body { padding: 0 22px 20px; color: var(--text-muted); font-size: 0.96rem; line-height: 1.65; }
     .faq-item .faq-body a { color: var(--accent); text-decoration: none; }
+    /* Inline text links inside body copy (default browser blue/purple would clash with the dark theme) */
+    main p a:not(.btn), main li a:not(.btn) {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(247,147,26,0.35);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    main p a:not(.btn):hover, main li a:not(.btn):hover { color: var(--accent-2); border-bottom-color: var(--accent-2); }
     .faq-item .faq-body a:hover { text-decoration: underline; }
 
     /* ───────── Open source CTA ───────── */
@@ -1061,6 +1069,7 @@
     }
   </style>
   <script>window.addEventListener('load',function(){var s=document.createElement('script');s.src='https://t.miotares.com/script.js';s.dataset.websiteId='be44bf62-722a-4ac1-918a-7b9c17271d82';document.head.appendChild(s);},{once:true});</script>
+  <script src="/assets/js/track.js" defer></script>
 </head>
 <body>
 
@@ -1559,7 +1568,7 @@
       <p>The optional one-time widget unlock is processed entirely by Apple via the App Store. We never receive your payment details. The <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy Policy</a> applies.</p>
 
       <h3>Cookies and Website Analytics</h3>
-      <p>Neither the app nor this website uses cookies. The app contains no analytics or tracking technologies. To see how many people visit this website and click its App Store and GitHub links, the website uses a self-hosted, cookieless analytics tool (Umami) that records page views and those link clicks, not personal profiles.</p>
+      <p>Neither the app nor this website uses cookies. The app contains no analytics or tracking technologies. To see how many people visit this website and click its App Store and GitHub links, the website uses a self-hosted, cookieless analytics tool (Umami). It records page views and anonymous interactions, such as which sections you scroll to, which FAQ entries you open and which links you click, but no personal profiles.</p>
 
       <h3>Contact</h3>
       <p>Questions about this privacy policy? Reach us at <a href="mailto:miotares@proton.me">miotares@proton.me</a>.</p>
